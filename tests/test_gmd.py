@@ -695,6 +695,17 @@ class TestSources:
         out = capsys.readouterr().out
         assert "This source doesn't have data on NOT_A_VAR." in out
 
+    def test_sources_without_variable_filters_country(self):
+        df = gmd(sources="IMF_IFS", country="USA", version="2025_12")
+        assert len(df) > 0
+        assert set(df["ISO3"]) == {"USA"}
+        assert not df.isna().all().any()
+
+    def test_sources_multiple_countries_and_years(self):
+        df = gmd(sources="IMF_IFS", country=["USA", "CHN"], start_year=2020, end_year=2022, version="2025_12")
+        assert set(df["ISO3"]) == {"USA", "CHN"}
+        assert df["year"].between(2020, 2022).all()
+
     def test_sources_invalid_country_returns_empty(self):
         df = gmd(sources="IMF_IFS", variables="rGDP", country="XXX", version="2025_12")
         assert isinstance(df, pd.DataFrame)

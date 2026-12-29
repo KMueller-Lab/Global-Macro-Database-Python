@@ -259,6 +259,21 @@ def _coerce_year(value: Optional[Union[int, str]], name: str) -> Optional[int]:
     return None  # unreachable; _fail always raises
 
 
+def _filter_source_df(
+    df: pd.DataFrame, country_arg: str, start_year: Optional[int], end_year: Optional[int]
+) -> pd.DataFrame:
+    """Apply the country and year filters to a single source's data, then drop
+    columns left empty (parity with Stata and R). An unknown country gives an
+    empty frame."""
+    if country_arg != "" and "ISO3" in df.columns:
+        targets = set(_tokens(country_arg.upper()))
+        df = df.loc[df["ISO3"].astype(str).str.upper().isin(targets)]
+    df = _apply_year_range(df, start_year, end_year)
+    if len(df) > 0:
+        df = df.dropna(axis=1, how="all")
+    return df
+
+
 def _apply_year_range(
     df: pd.DataFrame, start_year: Optional[int], end_year: Optional[int]
 ) -> pd.DataFrame:
@@ -875,17 +890,12 @@ def gmd(
                     keep_cols.append("countryname")
                 if "id" in src_df.columns:
                     keep_cols.append("id")
-                out = src_df.loc[:, keep_cols]
-
-                if country_arg != "":
-                    target = country_arg.upper()
-                    out = out.loc[out["ISO3"].astype(str).str.upper() == target]
-                return out
+                return _filter_source_df(src_df.loc[:, keep_cols], country_arg, start_year, end_year)
 
             avail = _strip_source_prefix_cols(src_df, cs_col_prefix or src_name)
             _fail(f"This source doesn't have data on {anything}. It has data on {' '.join(avail)}.")
 
-        return src_df
+        return _filter_source_df(src_df, country_arg, start_year, end_year)
 
     if vars == "load":
         try:
