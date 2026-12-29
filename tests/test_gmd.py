@@ -312,7 +312,7 @@ class TestPrintOption:
         result = gmd(print_option="GMD")
         out = capsys.readouterr().out
         assert result is None
-        assert "Müller, K., Xu, C., Lehbib, M., & Chen, Z. (2025)." in out
+        assert "Müller, K., Xu, C., & Lehbib, M. (2026)." in out
 
     def test_print_stata(self, capsys):
         result = gmd(print_option="Stata")
@@ -391,7 +391,7 @@ class TestDefaultLoad:
         assert isinstance(df, pd.DataFrame)
         assert len(df) > 0
         assert {"countryname", "ISO3", "id", "year"}.issubset(df.columns)
-        assert "Global Macro Database by Müller, Xu, Lehbib, and Chen (2025)" in out
+        assert "Global Macro Database by Müller, Xu, and Lehbib (2026)" in out
         assert "Website: https://www.globalmacrodata.com" in out
 
     def test_summary_contains_citation_instructions(self, capsys):

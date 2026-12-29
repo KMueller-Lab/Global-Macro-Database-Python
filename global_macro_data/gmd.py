@@ -29,9 +29,8 @@ _CACHE_DIR = Path.home() / ".global_macro_data"
 _ID_COLS = ("ISO3", "year", "id", "countryname")
 
 _APA_GMD = (
-    "Müller, K., Xu, C., Lehbib, M., & Chen, Z. (2025). "
-    "The Global Macro Database: A New International Macroeconomic Dataset "
-    "(NBER Working Paper No. 33714)."
+    "Müller, K., Xu, C., & Lehbib, M. (2026). "
+    "The Very Long-Run Costs of Financial Crises. Working Paper."
 )
 _APA_PACKAGE = (
     "Lehbib, M. & Müller, K. (2025). gmd: The Easy Way to Access the "
@@ -430,7 +429,7 @@ def _summary(
     if len(df) <= 0:
         return
 
-    _emit("Global Macro Database by Müller, Xu, Lehbib, and Chen (2025)")
+    _emit("Global Macro Database by Müller, Xu, and Lehbib (2026)")
     _emit("Website: https://www.globalmacrodata.com")
     _emit("")
     _emit("When using these data, please cite:")
