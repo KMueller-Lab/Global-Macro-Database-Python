@@ -51,7 +51,7 @@ from global_macro_data import gmd
 full_df = gmd()
 
 # Specific vintage
-df = gmd(version="2026_09")
+df = gmd(version="2026_12")
 
 # Filter countries and variables
 subset = gmd(
