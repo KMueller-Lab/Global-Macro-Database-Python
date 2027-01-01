@@ -106,15 +106,13 @@ Helper functions are also available:
 
 ## Citation
 
-When using the Global Macro Database, please cite:
+Please cite the dataset as:
 
 ```bibtex
-@techreport{mueller2025global,
-    title = {The Global Macro Database: A New International Macroeconomic Dataset},
-    author = {M{\"u}ller, Karsten and Xu, Chenzi and Lehbib, Mohamed and Chen, Ziliang},
-    year = {2025},
-    institution = {National Bureau of Economic Research},
-    type = {Working Paper},
-    number = {33714}
+@techreport{MuellerXuLehbib2026,
+  title  = {The Very Long-Run Costs of Financial Crises},
+  author = {M{\"u}ller, Karsten and Xu, Chenzi and Lehbib, Mohamed},
+  year   = {2026},
+  note   = {Working paper}
 }
 ```

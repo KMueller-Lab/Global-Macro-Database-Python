@@ -15,8 +15,8 @@ setup(
     author_email="kmueller@nus.edu.sg",
     license="MIT",
     description=(
-        "Global Macro Database by Karsten Mueller, Chenzi Xu, "
-        "Mohamed Lehbib and Ziliang Chen (2025)"
+        "Global Macro Database by Karsten Mueller, Chenzi Xu "
+        "and Mohamed Lehbib (2026)"
     ),
     long_description=long_description,
     long_description_content_type="text/markdown",
